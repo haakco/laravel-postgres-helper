@@ -56,6 +56,8 @@ BEGIN
 END;
 $$;
 
+-- @statement
+
 -- Helper function to fix sequences for a specific table
 CREATE OR REPLACE FUNCTION public.fix_sequence_for_table(p_table_name text)
 RETURNS void
@@ -96,6 +98,8 @@ BEGIN
     END LOOP;
 END;
 $$;
+
+-- @statement
 
 -- Create the event trigger (disabled by default)
 -- This will be enabled/disabled via the enable_event_triggers() function

@@ -12,5 +12,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-- @statement
 COMMENT ON FUNCTION generate_uuid_if_null() IS 
 'Trigger function that generates a UUID v4 for the id column if it is null. Added by laravel-postgres-helper v4.0.0';

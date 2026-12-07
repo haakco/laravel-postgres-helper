@@ -8,15 +8,21 @@ use Illuminate\Support\Facades\DB;
 
 trait SqlFileLoader
 {
+    private const STATEMENT_SEPARATOR = "\n-- @statement\n";
+
     /**
-     * Load and execute a SQL file.
+     * Load and execute a SQL file, one statement at a time.
+     *
+     * PostgreSQL prepares only a single command, so files holding several
+     * separate them with STATEMENT_SEPARATOR lines.
      *
      * @throws \RuntimeException
      */
     protected static function executeSqlFile(string $filename): void
     {
-        $sql = self::loadSqlFile($filename);
-        DB::statement($sql);
+        foreach (explode(self::STATEMENT_SEPARATOR, self::loadSqlFile($filename)) as $statement) {
+            DB::statement($statement);
+        }
     }
 
     /**
